@@ -55,7 +55,7 @@ autoplot.SpotRateCurve <- function(object, ...,
   }
   p <- ggplot(
     data = curve_spt,
-    mapping = aes_string(x = "x", y = "rates", colour = "curve.name")
+    mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name)
   )
   pp <- if (curve.geom == "line") {
     geom_line(...)
@@ -101,11 +101,11 @@ autolayer.SpotRateCurve <- function(object, ...,
   }
   if (curve.geom == "line") {
     geom_line(
-      data = curve_spt, mapping = aes_string(x = "x", y = "rates", colour = "curve.name"), ...
+      data = curve_spt, mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name), ...
     )
   } else if (curve.geom == "point") {
     geom_point(
-      data = curve_spt, mapping = aes_string(x = "x", y = "rates", colour = "curve.name"), ...
+      data = curve_spt, mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name), ...
     )
   }
 }
@@ -134,20 +134,20 @@ autolayer.ForwardRate <- function(object, ...,
   if (curve.geom == "line") {
     geom_line(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       ...
     )
   } else if (curve.geom == "step") {
     geom_step(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       direction = "vh",
       ...
     )
   } else if (curve.geom == "point") {
     geom_point(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       ...
     )
   }
@@ -194,7 +194,7 @@ ggspotratecurveplot <- function(curve,
   autoplot(curve,
     curve.name = curve.name, curve.x.axis = curve.x.axis,
     curve.interpolation = curve.interpolation,
-    size = 1
+    linewidth = 1
   ) +
     autolayer(curve,
       curve.name = curve.name, curve.x.axis = curve.x.axis, curve.geom = "point",
@@ -233,7 +233,7 @@ theme_wf <- function(base_size = 14,
         colour = "black",
         face = "bold"
       ),
-      axis.line = element_line(colour = "grey92", size = 1),
+      axis.line = element_line(colour = "grey92", linewidth = 1),
       axis.title.y = element_text(colour = "black", face = "bold"),
       axis.title.x = element_text(colour = "black", face = "bold"),
       legend.key = element_rect(fill = "white", colour = NA),

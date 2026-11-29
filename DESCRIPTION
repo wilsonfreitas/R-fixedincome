@@ -22,7 +22,7 @@ Imports:
     stats,
     grDevices,
     utils,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     scales
 Suggests: 
     knitr,
