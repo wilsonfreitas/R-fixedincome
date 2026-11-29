@@ -85,7 +85,10 @@ interpolation(curve) <- interp_flatforward()
 curve[[1:10]]
 }
 \references{
-Charles R. Nelson and Andrew F. Siegel (1987), The Journal of Business
+Charles R. Nelson and Andrew F. Siegel (1987), Parsimonious Modeling of
+Yield Curves, The Journal of Business \doi{10.1086/296409}
 
-Lars E.O. Svensson (1994), National Bureau of Economic Research
+Lars E.O. Svensson (1994), Estimating and Interpreting Forward Interest
+Rates: Sweden 1992-1994, National Bureau of Economic Research
+\doi{10.3386/w4871}
 }

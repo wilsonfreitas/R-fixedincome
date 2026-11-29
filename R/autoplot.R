@@ -14,6 +14,10 @@
 #' business days (`terms`) or dates (`dates`). Defaults to `dates`.
 #' @param ... additional arguments passed to ggplot2 geom_* functions
 #'
+#' @returns `autoplot()` returns a `ggplot` object with the curve plotted.
+#' `autolayer()` returns a ggplot2 layer (a `LayerInstance` object) with the
+#' curve or forward rates, to be added to an existing plot with `+`.
+#'
 NULL
 
 #' @rdname ggplot2-support
@@ -164,15 +168,16 @@ autolayer.ForwardRate <- function(object, ...,
 #' business days (`terms`) or dates (`dates`). Defaults to `dates`.
 #' @param ... additional arguments (not used)
 #'
+#' @returns A `ggplot` object with the curve plot, its axes and titles. It can
+#' be printed or changed further with ggplot2 functions.
+#'
 #' @importFrom scales percent
 #' @export
 #' @examples
-#' \dontrun{
 #' terms <- c(1, 11, 26, 27, 28)
 #' rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
 #' curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual")
 #' ggspotratecurveplot(curve)
-#' }
 ggspotratecurveplot <- function(curve,
                                 title = NULL,
                                 subtitle = NULL,

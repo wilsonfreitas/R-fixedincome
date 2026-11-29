@@ -34,14 +34,16 @@ business days (\code{terms}) or dates (\code{dates}). Defaults to \code{dates}.}
 
 \item{...}{additional arguments (not used)}
 }
+\value{
+A \code{ggplot} object with the curve plot, its axes and titles. It can
+be printed or changed further with ggplot2 functions.
+}
 \description{
 Fancy ggplot for SpotRateCurve object with custom axis, title
 }
 \examples{
-\dontrun{
 terms <- c(1, 11, 26, 27, 28)
 rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
 curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual")
 ggspotratecurveplot(curve)
-}
 }

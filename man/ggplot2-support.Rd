@@ -48,6 +48,11 @@ the plot. Defaults to \code{FALSE}.}
 \item{curve.x.axis}{x axis can be presented with a numeric scale representing
 business days (\code{terms}) or dates (\code{dates}). Defaults to \code{dates}.}
 }
+\value{
+\code{autoplot()} returns a \code{ggplot} object with the curve plotted.
+\code{autolayer()} returns a ggplot2 layer (a \code{LayerInstance} object) with the
+curve or forward rates, to be added to an existing plot with \code{+}.
+}
 \description{
 Functions to plot fixedincome objects using ggplot2 package and its grammar
 of graphics.
