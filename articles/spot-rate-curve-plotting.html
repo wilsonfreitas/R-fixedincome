@@ -121,9 +121,9 @@ with data from {rb3} package.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/rb3" class="external-link">rb3</a></span><span class="op">)</span></span>
 <span><span class="va">refdate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2022-08-09"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://docs.ropensci.org/rb3/reference/fetch_marketdata.html" class="external-link">fetch_marketdata</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, refdate <span class="op">=</span> <span class="va">refdate</span>, curve_name <span class="op">=</span> <span class="st">"PRE"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://docs.ropensci.org/rb3/reference/fetch_marketdata.html" class="external-link">fetch_marketdata</a></span><span class="op">(</span><span class="st">"b3-futures-settlement-prices"</span>, refdate <span class="op">=</span> <span class="va">refdate</span><span class="op">)</span></span>
-<span><span class="va">yc_ss</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/rb3/reference/superdataset.html" class="external-link">yc_brl_with_futures_get</a></span><span class="op">(</span><span class="va">refdate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu">fetch_marketdata</span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, refdate <span class="op">=</span> <span class="va">refdate</span>, curve_name <span class="op">=</span> <span class="st">"PRE"</span><span class="op">)</span></span>
+<span><span class="fu">fetch_marketdata</span><span class="op">(</span><span class="st">"b3-futures-settlement-prices"</span>, refdate <span class="op">=</span> <span class="va">refdate</span><span class="op">)</span></span>
+<span><span class="va">yc_ss</span> <span class="op">&lt;-</span> <span class="fu">yc_brl_with_futures_get</span><span class="op">(</span><span class="va">refdate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">biz_days</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">yc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="va">yc_ss</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
@@ -163,32 +163,7 @@ with data from {rb3} package.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ggspotratecurveplot.html">ggspotratecurveplot</a></span><span class="op">(</span><span class="va">curve</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"DI1 spot rates"</span>, subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">refdate</span><span class="op">)</span>, caption <span class="op">=</span> <span class="st">"Data from {rb3} package"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: `aes_string()` was deprecated in ggplot2 3.0.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use tidy evaluation idioms with `aes()`.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> See also `vignette("ggplot2-in-packages")` for more information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">fixedincome</span> package.</span></span>
-<span><span class="co">#&gt;   Please report the issue at</span></span>
-<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/wilsonfreitas/R-fixedincome/issues&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span>
-<span><span class="co">#&gt; Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use `linewidth` instead.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">fixedincome</span> package.</span></span>
-<span><span class="co">#&gt;   Please report the issue at</span></span>
-<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/wilsonfreitas/R-fixedincome/issues&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span>
-<span><span class="co">#&gt; Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use the `linewidth` argument instead.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">fixedincome</span> package.</span></span>
-<span><span class="co">#&gt;   Please report the issue at</span></span>
-<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/wilsonfreitas/R-fixedincome/issues&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 <p><img src="spot-rate-curve-plotting_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="100%"></p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ggspotratecurveplot.html">ggspotratecurveplot</a></span><span class="op">(</span><span class="va">curve</span>,</span>
@@ -200,7 +175,15 @@ with data from {rb3} package.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ggspotratecurveplot.html">ggspotratecurveplot</a></span><span class="op">(</span><span class="va">curve</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"DI1 spot rates"</span>, subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">refdate</span><span class="op">)</span>, caption <span class="op">=</span> <span class="st">"Data from {rb3} package"</span></span>
 <span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autolayer.html" class="external-link">autolayer</a></span><span class="op">(</span><span class="fu"><a href="../reference/forwardrate.html">forwardrate</a></span><span class="op">(</span><span class="va">curve</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autolayer.html" class="external-link">autolayer</a></span><span class="op">(</span><span class="fu"><a href="../reference/forwardrate.html">forwardrate</a></span><span class="op">(</span><span class="va">curve</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use `linewidth` instead.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">fixedincome</span> package.</span></span>
+<span><span class="co">#&gt;   Please report the issue at</span></span>
+<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/wilsonfreitas/R-fixedincome/issues&gt;</span>.</span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span></code></pre></div>
 <p><img src="spot-rate-curve-plotting_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="100%"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ggspotratecurveplot.html">ggspotratecurveplot</a></span><span class="op">(</span><span class="va">curve_2y</span>,</span>
@@ -226,9 +209,9 @@ with data from {rb3} package.</p>
 </h3>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">refdate2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2022-03-09"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://docs.ropensci.org/rb3/reference/fetch_marketdata.html" class="external-link">fetch_marketdata</a></span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, refdate <span class="op">=</span> <span class="va">refdate2</span>, curve_name <span class="op">=</span> <span class="st">"PRE"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://docs.ropensci.org/rb3/reference/fetch_marketdata.html" class="external-link">fetch_marketdata</a></span><span class="op">(</span><span class="st">"b3-futures-settlement-prices"</span>, refdate <span class="op">=</span> <span class="va">refdate2</span><span class="op">)</span></span>
-<span><span class="va">yc_ss</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/rb3/reference/superdataset.html" class="external-link">yc_brl_with_futures_get</a></span><span class="op">(</span><span class="va">refdate2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu">fetch_marketdata</span><span class="op">(</span><span class="st">"b3-reference-rates"</span>, refdate <span class="op">=</span> <span class="va">refdate2</span>, curve_name <span class="op">=</span> <span class="st">"PRE"</span><span class="op">)</span></span>
+<span><span class="fu">fetch_marketdata</span><span class="op">(</span><span class="st">"b3-futures-settlement-prices"</span>, refdate <span class="op">=</span> <span class="va">refdate2</span><span class="op">)</span></span>
+<span><span class="va">yc_ss</span> <span class="op">&lt;-</span> <span class="fu">yc_brl_with_futures_get</span><span class="op">(</span><span class="va">refdate2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">biz_days</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">yc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="va">yc_ss</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
