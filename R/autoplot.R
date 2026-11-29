@@ -14,6 +14,10 @@
 #' business days (`terms`) or dates (`dates`). Defaults to `dates`.
 #' @param ... additional arguments passed to ggplot2 geom_* functions
 #'
+#' @returns `autoplot()` returns a `ggplot` object with the curve plotted.
+#' `autolayer()` returns a ggplot2 layer (a `LayerInstance` object) with the
+#' curve or forward rates, to be added to an existing plot with `+`.
+#'
 NULL
 
 #' @rdname ggplot2-support
@@ -51,7 +55,7 @@ autoplot.SpotRateCurve <- function(object, ...,
   }
   p <- ggplot(
     data = curve_spt,
-    mapping = aes_string(x = "x", y = "rates", colour = "curve.name")
+    mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name)
   )
   pp <- if (curve.geom == "line") {
     geom_line(...)
@@ -97,11 +101,11 @@ autolayer.SpotRateCurve <- function(object, ...,
   }
   if (curve.geom == "line") {
     geom_line(
-      data = curve_spt, mapping = aes_string(x = "x", y = "rates", colour = "curve.name"), ...
+      data = curve_spt, mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name), ...
     )
   } else if (curve.geom == "point") {
     geom_point(
-      data = curve_spt, mapping = aes_string(x = "x", y = "rates", colour = "curve.name"), ...
+      data = curve_spt, mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name), ...
     )
   }
 }
@@ -130,20 +134,20 @@ autolayer.ForwardRate <- function(object, ...,
   if (curve.geom == "line") {
     geom_line(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       ...
     )
   } else if (curve.geom == "step") {
     geom_step(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       direction = "vh",
       ...
     )
   } else if (curve.geom == "point") {
     geom_point(
       data = df,
-      mapping = aes_string(x = "x", y = "rates", colour = "curve.name"),
+      mapping = aes(x = .data$x, y = .data$rates, colour = .data$curve.name),
       ...
     )
   }
@@ -164,15 +168,16 @@ autolayer.ForwardRate <- function(object, ...,
 #' business days (`terms`) or dates (`dates`). Defaults to `dates`.
 #' @param ... additional arguments (not used)
 #'
+#' @returns A `ggplot` object with the curve plot, its axes and titles. It can
+#' be printed or changed further with ggplot2 functions.
+#'
 #' @importFrom scales percent
 #' @export
 #' @examples
-#' \dontrun{
 #' terms <- c(1, 11, 26, 27, 28)
 #' rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
 #' curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual")
 #' ggspotratecurveplot(curve)
-#' }
 ggspotratecurveplot <- function(curve,
                                 title = NULL,
                                 subtitle = NULL,
@@ -189,7 +194,7 @@ ggspotratecurveplot <- function(curve,
   autoplot(curve,
     curve.name = curve.name, curve.x.axis = curve.x.axis,
     curve.interpolation = curve.interpolation,
-    size = 1
+    linewidth = 1
   ) +
     autolayer(curve,
       curve.name = curve.name, curve.x.axis = curve.x.axis, curve.geom = "point",
@@ -228,7 +233,7 @@ theme_wf <- function(base_size = 14,
         colour = "black",
         face = "bold"
       ),
-      axis.line = element_line(colour = "grey92", size = 1),
+      axis.line = element_line(colour = "grey92", linewidth = 1),
       axis.title.y = element_text(colour = "black", face = "bold"),
       axis.title.x = element_text(colour = "black", face = "bold"),
       legend.key = element_rect(fill = "white", colour = NA),

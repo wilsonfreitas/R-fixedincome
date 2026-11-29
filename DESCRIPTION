@@ -9,7 +9,8 @@ Description: Fixed income mathematics made easy. A rich set of functions
     It has objects that abstract interest rates, compounding factors, day count rules,
     forward rates and term structure of interest rates.
     Many interpolation methods and parametric curve models commonly used by practitioners
-    are implemented.
+    are implemented, such as Nelson and Siegel (1987) <doi:10.1086/296409>
+    and Svensson (1994) <doi:10.3386/w4871>.
 URL: https://github.com/wilsonfreitas/R-fixedincome
 BugReports: https://github.com/wilsonfreitas/R-fixedincome/issues
 Depends:
@@ -21,7 +22,7 @@ Imports:
     stats,
     grDevices,
     utils,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     scales
 Suggests: 
     knitr,
