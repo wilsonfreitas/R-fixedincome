@@ -53,3 +53,17 @@ extract a ForwardRate from a SpotRateCurve.
 \description{
 \code{forwardrate()} creates a ForwardRate object.
 }
+\examples{
+forwardrate(c(0.1, 0.11, 0.12), term(c(21, 21, 21), "days"),
+  compounding("discrete"), daycount("business/252"), "Brazil/ANBIMA")
+
+terms <- c(1, 11, 26, 27, 28)
+rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
+curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual",
+  refdate = as.Date("2022-02-23")
+)
+# forward rates between consecutive curve terms
+forwardrate(curve)
+# forward rate between terms 11 and 26
+forwardrate(curve, 11, 26)
+}

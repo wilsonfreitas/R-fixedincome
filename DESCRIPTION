@@ -1,8 +1,8 @@
 Package: fixedincome
 Title: Fixed Income Models, Calculations, Data Structures and Instruments
-Version: 0.1.0.9000
+Version: 0.1.1
 Authors@R: person("Wilson", "Freitas", email = "wilson.freitas@gmail.com",
-    role = c("aut", "cre"))
+    role = c("aut", "cre", "cph"))
 License: MIT + file LICENSE
 Description: Fixed income mathematics made easy. A rich set of functions 
     that helps with calculations of interest rates and fixed income.
