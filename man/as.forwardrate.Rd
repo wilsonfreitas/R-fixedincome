@@ -34,3 +34,14 @@ A \code{ForwardRate} object created from another object, \code{SpotRate} or
 A \code{ForwardRate} object can be created from a \code{SpotRate} object and
 a \code{SpotRateCurve}.
 }
+\examples{
+spr <- spotrate(c(0.1, 0.11, 0.12), "discrete", "business/252", "Brazil/ANBIMA")
+as.forwardrate(spr, term(c(21, 21, 21), "days"))
+
+terms <- c(1, 11, 26, 27, 28)
+rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
+curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual",
+  refdate = as.Date("2022-02-23")
+)
+as.forwardrate(curve)
+}

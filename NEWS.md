@@ -5,6 +5,8 @@
 * New vignette "B3's Yield Curve and Flat Forward Interpolation": a curve built from DI1 futures with `interp_flatforward()` matches the `PRE` curve published by B3, apart from rounding.
 * New `period` argument in `spotrate()`: rates for other periods, like a monthly inflation rate (`period = "1 month"`) or a rate for a fixed period between two dates (`period = term(d1, d2, calendar)`), are converted to the equivalent annual rate. The vignette "Day Count Conventions" shows how to compute real interest rates. (Issue #25)
 * The error for operations between SpotRates with different slots says which slots: compounding, daycount or calendar.
+* `autoplot()`, `autolayer()` and `ggspotratecurveplot()` no longer show ggplot2 deprecation warnings (`aes_string()`, `size` for lines). Requires ggplot2 >= 3.4.0. (Issue #37)
+* Documentation: references with DOIs for the Nelson-Siegel and Svensson models, return values for the ggplot2 functions, and examples for `forwardrate()`, `as.forwardrate()`, `as.spotratecurve()`, `autoplot()` and `autolayer()`.
 
 # fixedincome 0.1.0
 

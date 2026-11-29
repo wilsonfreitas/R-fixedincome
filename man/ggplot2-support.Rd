@@ -57,3 +57,14 @@ curve or forward rates, to be added to an existing plot with \code{+}.
 Functions to plot fixedincome objects using ggplot2 package and its grammar
 of graphics.
 }
+\examples{
+library(ggplot2)
+terms <- c(1, 11, 26, 27, 28)
+rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
+curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual",
+  refdate = as.Date("2022-02-23")
+)
+interpolation(curve) <- interp_flatforward()
+autoplot(curve, curve.interpolation = TRUE)
+autoplot(curve) + autolayer(forwardrate(curve))
+}

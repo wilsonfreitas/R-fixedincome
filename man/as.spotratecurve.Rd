@@ -22,3 +22,13 @@ A \code{SpotRateCurve} object create from another object.
 \description{
 A SpotRateCurve can be created from a \code{ForwardRate} object.
 }
+\examples{
+terms <- c(1, 11, 26, 27, 28)
+rates <- c(0.0719, 0.056, 0.0674, 0.0687, 0.07)
+curve <- spotratecurve(rates, terms, "discrete", "actual/365", "actual",
+  refdate = as.Date("2022-02-23")
+)
+fwd <- forwardrate(curve)
+# rebuilds the original curve from its forward rates
+as.spotratecurve(fwd, refdate = as.Date("2022-02-23"))
+}
